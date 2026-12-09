@@ -1,5 +1,7 @@
-function CoursePage() {
-  return <h1>Courses Page</h1>;
+import Courses from '../features/courses/Courses';
+
+function CoursesPage() {
+  return <Courses />;
 }
 
-export default CoursePage;
+export default CoursesPage;
