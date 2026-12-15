@@ -11,7 +11,7 @@ function CoursesFilter({ filters, onChangeFilter }: CoursesFilterProps) {
 
   return (
     <aside className="courses-filter" aria-label="Course filters">
-      <form className="filter-form">
+      <form className="filter-form" onSubmit={(e) => e.preventDefault()}>
         <div className="filter-heading">
           <h3>Filter Courses</h3>
           <button type="button" className="btn btn-secondary">

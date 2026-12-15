@@ -8,7 +8,28 @@ interface CoursesListingProps {
   filters: CourseFilters;
 }
 function CoursesListing({ filters }: CoursesListingProps) {
-  const { data } = useGetCoursesQuery(filters);
+  const { data, isLoading, isError, error, isFetching } = useGetCoursesQuery(filters);
+  if (isLoading) {
+    return (
+      <div className="status-container" aria-live="polite">
+        <p>Loading courses...</p>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="status-container error" aria-live="assertive">
+        <p>Failed to load courses. Please try again later.</p>
+        <small>
+          {' '}
+          {error && typeof error === 'object' && 'message' in error
+            ? String((error as Record<string, unknown>).message)
+            : JSON.stringify(error)}
+        </small>
+      </div>
+    );
+  }
 
   return (
     <div className="courses-listing">
@@ -25,9 +46,11 @@ function CoursesListing({ filters }: CoursesListingProps) {
         </div>
       </div>
       <div className="course-grid">
-        {data?.map((course) => (
+        {isFetching && <span className="updating-badge">Updating courses...</span>}
+        {Array.isArray(data) && data?.length > 0 ?
+        data?.map((course) => (
           <CourseCard key={course.id} course={course} />
-        ))}
+        )): <span className="updating-badge">No Course found!</span>}
       </div>
 
       <Pagination
