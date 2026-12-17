@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import CoursesFilter from './CoursesFilter';
 import CoursesListing from './CoursesListing';
 import { INITIAL_FILTERS, type CourseFilters } from "./type/filter";
@@ -21,7 +21,6 @@ function CoursesListingLayout() {
   }, [urlSearch]);
 
   useEffect(() => {
-    console.log('filters.search:', filters.search, 'debouncedSearch:', debouncedSearch);
     const trimmed = debouncedSearch.trim();
     setSearchParams((prev) => {
        const next = new URLSearchParams(prev);
@@ -37,12 +36,12 @@ function CoursesListingLayout() {
 
   const queryFilters = useMemo(
     () => ({ ...filters, search: debouncedSearch }),
-    [debouncedSearch]
+    [debouncedSearch, filters.sort]
   );
 
-  const handleFilterChange = (newDraft: CourseFilters) => {
+  const handleFilterChange = useCallback((newDraft: CourseFilters) => {
     setFilters(newDraft);
-  }
+  }, [])
 
   return (
     <section className="courses-listing-layout">
@@ -53,6 +52,7 @@ function CoursesListingLayout() {
         />
         <CoursesListing 
           filters={queryFilters}
+          onChangeFilter={handleFilterChange}
         />
       </div>
     </section>

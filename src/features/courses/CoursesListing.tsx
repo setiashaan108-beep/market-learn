@@ -1,13 +1,18 @@
 import { memo } from 'react';
+import type { ChangeEvent } from 'react';
 import CourseCard from "../home/components/CourseCard";
 import { useGetCoursesQuery } from "./services/courses";
 import { Pagination } from "../../components/ui/Pagination/Pagination";
 import type { CourseFilters } from "./type/filter"
+import type { CourseSortOption } from './type/filter';
 
 interface CoursesListingProps {
   filters: CourseFilters;
+  onChangeFilter: (newFilters: CourseFilters) => void;
 }
-function CoursesListing({ filters }: CoursesListingProps) {
+
+
+function CoursesListing({ filters , onChangeFilter }: CoursesListingProps) {
   const { data, isLoading, isError, error, isFetching } = useGetCoursesQuery(filters);
   if (isLoading) {
     return (
@@ -37,11 +42,11 @@ function CoursesListing({ filters }: CoursesListingProps) {
         <p>Showing 10 of 100 courses</p>
         <div className="sort-dropdown">
           <legend>Sort by</legend>
-          <select name="sort" className="form-control">
+          <select name="sort" className="form-control" onChange={(e: ChangeEvent<HTMLSelectElement>) => onChangeFilter({...filters, sort: e.target.value as CourseSortOption})}>
             <option value="newest">Newest</option>
-            <option value="popular">Most Popular</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Most Popular</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
           </select>
         </div>
       </div>
