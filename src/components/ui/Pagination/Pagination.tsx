@@ -4,7 +4,7 @@ import './Pagination.css';
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  onPageChange: () => void;
+  onPageChange: (currentPage: number) => void;
   siblingCount: number;
   disabled: boolean;
   className: string;

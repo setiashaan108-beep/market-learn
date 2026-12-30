@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
-
-import { defineConfig, type ConfigEnv, type UserConfig } from 'vite';
+import { type UserConfig } from 'vite';
+import { defineConfig, type ConfigEnv } from 'vitest/config';
 import { visualizer } from 'rollup-plugin-visualizer';
 import path from 'node:path';
 
