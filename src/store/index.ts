@@ -11,7 +11,11 @@ export const store = configureStore({
   },
 
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(coursesAPI.middleware, instructorsApi.middleware, courses.middleware),
+    getDefaultMiddleware().concat(
+      coursesAPI.middleware,
+      instructorsApi.middleware,
+      courses.middleware,
+    ),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

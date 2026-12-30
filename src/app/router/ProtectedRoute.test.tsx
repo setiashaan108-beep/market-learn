@@ -4,6 +4,7 @@ import { screen, render } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import LearnerLayout from '../../layouts/LearnerLayout';
 import { AuthContext, AuthProvider } from '../providers/AuthProvider';
+import { AppProvider } from '../providers/AppProvider';
 import ProtectedRoute from './ProtectedRoute';
 import LoginPage from '../../pages/LoginPage';
 import CoursePage from '../../pages/CoursePage';
@@ -40,15 +41,21 @@ describe('ProtectedRoute', () => {
   it('allows unauthenticated users to access public routes', () => {
     render(
       <MemoryRouter initialEntries={['/courses']}>
-        <AuthProvider>
-          <Routes>
-            <Route path="/courses" element={<CoursePage />} />
-          </Routes>
-        </AuthProvider>
+        <AppProvider>
+          <AuthProvider>
+            <Routes>
+              <Route path="/courses" element={<CoursePage />} />
+            </Routes>
+          </AuthProvider>
+        </AppProvider>
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/Courses Page/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Discover and enroll in courses that will help you enhance your skills and advance your career/i,
+      ),
+    ).toBeInTheDocument();
   });
 
   it('allows an authenticated learner to access /app', () => {

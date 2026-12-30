@@ -1,14 +1,12 @@
-import type { ChangeEvent } from "react";
+import type { ChangeEvent } from 'react';
 import Input from '../../components/ui/Input';
-import type { CourseFilters } from "./type/filter";
-
+import type { CourseFilters } from './type/filter';
 
 interface CoursesFilterProps {
   filters: CourseFilters;
   onChangeFilter: (newFilters: CourseFilters) => void;
 }
 function CoursesFilter({ filters, onChangeFilter }: CoursesFilterProps) {
-
   return (
     <aside className="courses-filter" aria-label="Course filters">
       <form className="filter-form" onSubmit={(e) => e.preventDefault()}>
@@ -27,7 +25,9 @@ function CoursesFilter({ filters, onChangeFilter }: CoursesFilterProps) {
             className="form-control"
             label="Search"
             value={filters.search}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => onChangeFilter({ ...filters, search: e.target.value })}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              onChangeFilter({ ...filters, search: e.target.value })
+            }
           />
         </div>
 

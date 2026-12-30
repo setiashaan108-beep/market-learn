@@ -1,12 +1,15 @@
-import HomePage from '../../pages/HomePage';
-import LoginPage from '../../pages/LoginPage';
-import LearnerLayout from '../../layouts/LearnerLayout';
-import AdminLayout from '../../layouts/AdminLayout';
-import InstructorLayout from '../../layouts/InstructorLayout';
+import { lazy } from 'react';
 import PublicLayout from '../../layouts/PublicLayout';
-import ProtectedRoute from '../router/ProtectedRoute';
-import UnauthorizedPage from '../../pages/UnauthorizedPage';
+const HomePage = lazy(() => import('../../pages/HomePage'));
+const LoginPage = lazy(() => import('../../pages/LoginPage'));
+// const CoursePage = lazy(() => import('../../pages/CoursePage'));
 import CoursePage from '../../pages/CoursePage';
+const UnauthorizedPage = lazy(() => import('../../pages/UnauthorizedPage'));
+
+const AdminLayout = lazy(() => import('../../layouts/AdminLayout'));
+const InstructorLayout = lazy(() => import('../../layouts/InstructorLayout'));
+const LearnerLayout = lazy(() => import('../../layouts/LearnerLayout'));
+import ProtectedRoute from '../router/ProtectedRoute';
 
 export const routes = [
   {

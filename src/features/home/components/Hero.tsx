@@ -1,7 +1,11 @@
 import './Hero.css';
 import hero from '../assets/hero.png';
 import { Link } from 'react-router-dom';
-import { FaArrowRight, RiInfinityLine, FiBookOpen, CiUser } from '../../../components/common/icons';
+
+import { FaArrowRight } from 'react-icons/fa';
+import { RiInfinityLine } from 'react-icons/ri';
+import { FiBookOpen } from 'react-icons/fi';
+import { CiUser } from 'react-icons/ci';
 
 function Hero() {
   return (
@@ -61,11 +65,12 @@ function Hero() {
         </div>
 
         {/* Right Visual Image */}
-        <div
+        <img
+          src={hero}
+          alt="MarketLearn interactive learning dashboard illustration"
           className="hero-visual"
-          style={{ backgroundImage: `url(${hero})` }}
-          role="img"
-          aria-label="MarketLearn interactive learning dashboard illustration"
+          fetchPriority="high"
+          decoding="sync"
         />
       </div>
     </section>

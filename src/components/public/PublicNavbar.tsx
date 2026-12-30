@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { RiGraduationCapFill, FiSearch, FiX } from '../common/icons';
+import { RiGraduationCapFill } from 'react-icons/ri';
+import { FiSearch, FiX } from 'react-icons/fi';
 import { useState, useEffect, useRef } from 'react';
 import './PublicNavbar.css';
 import { FiMenu } from 'react-icons/fi';

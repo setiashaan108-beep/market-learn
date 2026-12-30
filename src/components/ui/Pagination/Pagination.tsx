@@ -1,14 +1,21 @@
-import type { PaginationProps } from "../../../types/pagination";
-import { getPaginationItems } from "./getPaginationItems";
-import "./Pagination.css";
+import { getPaginationItems } from './getPaginationItems';
+import './Pagination.css';
 
+interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (currentPage: number) => void;
+  siblingCount: number;
+  disabled: boolean;
+  className: string;
+}
 export function Pagination({
   currentPage,
   totalPages,
   onPageChange,
   siblingCount = 1,
   disabled = false,
-  className = "",
+  className = '',
 }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
@@ -19,10 +26,7 @@ export function Pagination({
   const isNextDisabled = disabled || currentPage >= totalPages;
 
   return (
-    <nav
-      className={`pagination ${className}`.trim()}
-      aria-label="Pagination"
-    >
+    <nav className={`pagination ${className}`.trim()} aria-label="Pagination">
       <button
         type="button"
         className="pagination-btn pagination-nav"
@@ -35,7 +39,7 @@ export function Pagination({
 
       <ul className="pagination-list">
         {items.map((item) => {
-          if (typeof item === "string") {
+          if (typeof item === 'string') {
             return (
               <li key={item} className="pagination-ellipsis" aria-hidden="true">
                 &hellip;
@@ -49,8 +53,8 @@ export function Pagination({
             <li key={item}>
               <button
                 type="button"
-                className={`pagination-btn ${isCurrent ? "is-active" : ""}`.trim()}
-                aria-current={isCurrent ? "page" : undefined}
+                className={`pagination-btn ${isCurrent ? 'is-active' : ''}`.trim()}
+                aria-current={isCurrent ? 'page' : undefined}
                 aria-label={`Page ${item}`}
                 disabled={disabled}
                 onClick={() => onPageChange(item)}

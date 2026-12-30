@@ -102,10 +102,11 @@
 
 /* Visual Image Element */
 .hero-visual {
+  display: block;
   width: 100%;
-  min-height: 280px;
-  background-size: cover;
-  background-position: center;
+  height: 280px; /* explicit height instead of just min-height helps reserve space for CLS */
+  object-fit: cover;
+  object-position: center;
   border-radius: 12px;
 }
 

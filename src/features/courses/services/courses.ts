@@ -14,7 +14,7 @@ export const courses = createApi({
     getCourses: builder.query<Courses[], SearchParams>({
       query: ({ search, limit = 10, sort }) => ({
         url: 'courses',
-        params: { search, limit, sort }
+        params: { search, limit, sort },
       }),
     }),
   }),
