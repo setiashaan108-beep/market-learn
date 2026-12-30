@@ -1,10 +1,6 @@
-import {
-  RiGraduationCapFill,
-  CiTwitter,
-  FaLinkedin,
-  FaFacebook,
-  FaDiscord,
-} from '../common/icons/index';
+import { RiGraduationCapFill } from 'react-icons/ri';
+import { CiTwitter } from 'react-icons/ci';
+import { FaLinkedin, FaFacebook, FaDiscord } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import './PublicFooter.css';
 

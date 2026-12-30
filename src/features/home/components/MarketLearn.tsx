@@ -1,10 +1,8 @@
 import './MarketLearn.css';
-import {
-  RiGraduationCapLine,
-  LuBookOpenText,
-  LuAlarmClock,
-  HiOutlineUsers,
-} from '../../../components/common/icons';
+import { RiGraduationCapLine } from 'react-icons/ri';
+import { LuBookOpenText } from 'react-icons/lu';
+import { LuAlarmClock } from 'react-icons/lu';
+import { HiOutlineUsers } from 'react-icons/hi2';
 
 function MarketLearn() {
   return (

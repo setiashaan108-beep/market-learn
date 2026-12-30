@@ -1,4 +1,5 @@
-import { RiGraduationCapLine, FaArrowRight } from '../../../components/common/icons';
+import { RiGraduationCapLine } from 'react-icons/ri';
+import { FaArrowRight } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import './ReadyToStartLearning.css';
 
