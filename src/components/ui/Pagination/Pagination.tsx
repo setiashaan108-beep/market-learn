@@ -1,6 +1,14 @@
 import { getPaginationItems } from './getPaginationItems';
 import './Pagination.css';
 
+interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+  onPageChange: () => void;
+  siblingCount: number;
+  disabled: boolean;
+  className: string;
+}
 export function Pagination({
   currentPage,
   totalPages,
@@ -8,7 +16,7 @@ export function Pagination({
   siblingCount = 1,
   disabled = false,
   className = '',
-}: any) {
+}: PaginationProps) {
   if (totalPages <= 1) {
     return null;
   }

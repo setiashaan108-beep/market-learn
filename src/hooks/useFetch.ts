@@ -13,8 +13,6 @@ function useFetch<T>(url: string): UseFetchResult<T> {
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError('');
 
     async function getData() {
       try {

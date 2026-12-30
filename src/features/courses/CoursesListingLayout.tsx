@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import CoursesFilter from './CoursesFilter';
 import CoursesListing from './CoursesListing';
 import { INITIAL_FILTERS, type CourseFilters } from './type/filter';
 import useDebounce from '../../hooks/useDebounce';
-import { useSearchParams } from 'react-router-dom';
 
 function CoursesListingLayout() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -14,14 +14,24 @@ function CoursesListingLayout() {
     search: urlSearch,
   }));
 
+  // 1. Track previous urlSearch to sync external URL changes (e.g., Back/Forward button) during render
+  const [prevUrlSearch, setPrevUrlSearch] = useState(urlSearch);
+  if (urlSearch !== prevUrlSearch) {
+    setPrevUrlSearch(urlSearch);
+    setFilters((prev) => (prev.search === urlSearch ? prev : { ...prev, search: urlSearch }));
+  }
+
   const debouncedSearch = useDebounce(filters.search, 300);
 
-  useEffect(() => {
-    setFilters((prev) => (prev.search === urlSearch ? prev : { ...prev, search: urlSearch }));
-  }, [urlSearch]);
-
+  // 2. Sync debounced local typing -> URL
   useEffect(() => {
     const trimmed = debouncedSearch.trim();
+    const currentUrlSearch = searchParams.get('search') ?? '';
+
+    // Prevent redundant URL updates or overwriting external navigation while debounce settles
+    if (trimmed === currentUrlSearch) return;
+    if (filters.search.trim() !== trimmed) return;
+
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
@@ -34,11 +44,12 @@ function CoursesListingLayout() {
       },
       { replace: true },
     );
-  }, [debouncedSearch, filters.search, searchParams]);
+  }, [debouncedSearch, filters.search, searchParams, setSearchParams]);
 
+  // 3. Include the full `filters` object so all filter fields (sort, category, etc.) stay reactive
   const queryFilters = useMemo(
     () => ({ ...filters, search: debouncedSearch }),
-    [debouncedSearch, filters.sort],
+    [filters, debouncedSearch],
   );
 
   const handleFilterChange = useCallback((newDraft: CourseFilters) => {

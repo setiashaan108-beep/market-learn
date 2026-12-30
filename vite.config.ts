@@ -1,10 +1,11 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig, type ConfigEnv } from 'vitest/config';
+
+import { defineConfig, type ConfigEnv, type UserConfig } from 'vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import path from 'node:path';
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }: ConfigEnv): any => {
+export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
   const shouldAnalyze = process.env.ANALYZE === 'true';
   return {
     plugins: [

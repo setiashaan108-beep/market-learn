@@ -51,7 +51,11 @@ describe('ProtectedRoute', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/Discover and enroll in courses that will help you enhance your skills and advance your career/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Discover and enroll in courses that will help you enhance your skills and advance your career/i,
+      ),
+    ).toBeInTheDocument();
   });
 
   it('allows an authenticated learner to access /app', () => {

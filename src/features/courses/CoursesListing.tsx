@@ -2,7 +2,6 @@ import { memo } from 'react';
 import type { ChangeEvent } from 'react';
 import CourseCard from '../home/components/CourseCard';
 import { useGetCoursesQuery } from './services/courses';
-import { Pagination } from '../../components/ui/Pagination/Pagination';
 import type { CourseFilters } from './type/filter';
 import type { CourseSortOption } from './type/filter';
 
@@ -65,12 +64,6 @@ function CoursesListing({ filters, onChangeFilter }: CoursesListingProps) {
           <span className="updating-badge">No Course found!</span>
         )}
       </div>
-
-      <Pagination
-        currentPage={1}
-        totalPages={10}
-        onPageChange={(page: any) => console.log('Page changed to:', page)}
-      />
     </div>
   );
 }
